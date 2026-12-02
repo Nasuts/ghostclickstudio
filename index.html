@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GhostClick Studio — AutoClick &amp; Macro Chạy Nền Không Chiếm Chuột</title>
+  <meta name="description" content="Phần mềm AutoClick, Auto Keyboard &amp; Macro Recorder chạy nền (Background Mode) cho Windows. Không chiếm chuột, không chiếm bàn phím, hỗ trợ đa cửa sổ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #131318;
+      --elevated: #1b1b22;
+      --border: #24242d;
+      --border-strong: #353542;
+      --text: #fafafa;
+      --text-2: #a1a1aa;
+      --muted: #71717a;
+      --emerald: #10b981;
+      --emerald-glow: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --cyan: #06b6d4;
+      --zalo: #0068ff;
+      --tele: #229ed9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      display: grid; place-items: center;
+    }
+    .brand-name { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-tag { font-size: 11px; font-weight: 700; color: var(--emerald-glow); margin-left: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      color: var(--text-2); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.btn-primary { color: #041a12; }
+    .nav-links a.btn-primary:hover { color: #041a12; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent;
+      transition: transform 0.15s, opacity 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary { background: var(--emerald); color: #041a12; font-weight: 700; }
+    .btn-secondary { background: var(--elevated); color: var(--text); border-color: var(--border-strong); }
+    .btn-zalo { background: var(--zalo); color: #fff; }
+    .btn-tele { background: var(--tele); color: #fff; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 64px;
+      text-align: center;
+      background: radial-gradient(60% 45% at 50% 0%, rgba(16, 185, 129, 0.13) 0%, rgba(9, 9, 11, 0) 100%);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--emerald-soft); border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--emerald-glow); font-size: 12.5px; font-weight: 600; margin-bottom: 22px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px); font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.03em; max-width: 780px; margin: 0 auto 18px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--emerald-glow), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--text-2); font-size: 17px; max-width: 620px; margin: 0 auto 32px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 18px; }
+    .hero-meta {
+      font-size: 12.5px; color: var(--muted); font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { text-align: center; margin-bottom: 40px; }
+    .section-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--emerald-glow); margin-bottom: 8px;
+    }
+    h2 { font-size: clamp(24px, 3.5vw, 34px); font-weight: 800; letter-spacing: -0.02em; }
+    .section-desc { color: var(--text-2); margin-top: 8px; font-size: 15px; }
+
+    /* Bento Features */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--border-strong); }
+    .icon-box {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--emerald-soft); color: var(--emerald-glow);
+      display: grid; place-items: center; margin-bottom: 16px;
+    }
+    .card h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--text-2); }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 860px; margin: 0 auto; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; display: flex; flex-direction: column;
+    }
+    .price-card.featured {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.2), 0 20px 50px rgba(16, 185, 129, 0.08);
+    }
+    .price-title { font-size: 15px; font-weight: 700; color: var(--text-2); }
+    .price-val { font-size: 36px; font-weight: 800; margin: 10px 0 4px; letter-spacing: -0.02em; }
+    .price-val small { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .price-sub { font-size: 13px; color: var(--emerald-glow); margin-bottom: 20px; min-height: 20px; }
+    .feat-list { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; flex: 1; }
+    .feat-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; color: var(--text-2); }
+    .feat-list li svg { flex-shrink: 0; margin-top: 3px; color: var(--emerald-glow); }
+
+    .tiers {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tier {
+      background: var(--elevated); border: 1px solid var(--border);
+      border-radius: 9px; padding: 10px 12px; font-size: 12.5px;
+    }
+    .tier b { display: block; color: var(--text); font-size: 14px; }
+    .tier span { color: var(--emerald-glow); font-size: 11.5px; }
+
+    /* Steps / Guide */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .step-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      color: var(--emerald-glow); margin-bottom: 8px;
+    }
+    .notice {
+      margin-top: 24px; background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--emerald); border-radius: 10px; padding: 14px 18px;
+      font-size: 13.5px; color: var(--text-2);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0; margin-top: 40px;
+      color: var(--muted); font-size: 13px;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+
+    /* Zalo QR Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 24px; max-width: 340px; width: 100%;
+      text-align: center; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--elevated); border: 1px solid var(--border);
+      color: var(--text-2); width: 30px; height: 30px; border-radius: 8px;
+      cursor: pointer; font-size: 16px; line-height: 1;
+    }
+    .modal-close:hover { color: var(--text); }
+    .modal-box img {
+      width: 240px; height: 240px; object-fit: cover;
+      border-radius: 12px; border: 1px solid var(--border); margin: 14px 0 10px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn) { display: none; }
+      .hero { padding: 56px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M5 3L5 19L9.5 14.8L13 20.5L15.4 19L11.8 13.3L18 13L5 3Z" fill="#041A12"/>
+          </svg>
+        </div>
+        <span class="brand-name">GhostClick<span class="brand-tag">STUDIO</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Tính năng</a>
+        <a href="#pricing">Bảng giá</a>
+        <a href="#guide">Hướng dẫn</a>
+        <a href="https://github.com/Nasuts/ghostclickstudio/releases/latest/download/GhostClickStudio_Win64.zip" download class="btn btn-primary btn-sm">Tải miễn phí</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill"><span class="dot"></span> Phiên bản Windows 10/11 (64-bit) — Portable không cần cài đặt</div>
+        <h1>AutoClick &amp; Macro <span>Chạy Nền</span> Không Chiếm Chuột</h1>
+        <p class="hero-sub">
+          Treo auto game, click tọa độ, nhấn phím và chạy kịch bản Macro ngầm qua PostMessage — bạn vẫn lướt web, xem phim hay làm việc bình thường.
+        </p>
+        <div class="hero-cta">
+          <a href="https://github.com/Nasuts/ghostclickstudio/releases/latest/download/GhostClickStudio_Win64.zip" download class="btn btn-primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Tải GhostClick Studio (.ZIP)
+          </a>
+          <button type="button" class="btn btn-zalo" onclick="openZaloModal()">Zalo</button>
+          <a href="https://t.me/NASUTSS" target="_blank" rel="noopener" class="btn btn-tele">Telegram</a>
+        </div>
+        <div class="hero-meta">Free dùng không giới hạn lượt click · Giải nén &amp; chạy ngay · Không cần cài .NET Runtime</div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Tính năng nổi bật</div>
+          <h2>Gọn nhẹ, tinh tế và tối ưu cho treo máy</h2>
+          <p class="section-desc">Thiết kế cho game thủ &amp; dân cày cuốc cần sự ổn định tuyệt đối.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Background Mode</h3>
+            <p>Gửi lệnh chuột &amp; bàn phím trực tiếp vào cửa sổ mục tiêu bằng PostMessage. Không chiếm chuột thật, vừa treo vừa làm việc khác.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </div>
+            <h3>Auto Mouse &amp; Pixel Trigger</h3>
+            <p>Hỗ trợ Single/Double/Hold, xoay vòng đa điểm, chờ đúng màu Pixel mới bấm và Random Jitter + Offset chống phát hiện.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Script Macro Recorder</h3>
+            <p>Ghi lại thao tác chuột/phím bằng phím tắt F10, chỉnh sửa trực quan từng bước hoặc JSON, tùy chỉnh tốc độ 0.5x–2.0x.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+            </div>
+            <h3>Đa cửa sổ song song (VIP)</h3>
+            <p>Chọn nhiều cửa sổ game cùng lúc để treo nhiều tài khoản song song chỉ với một lần bấm Start (F6).</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+            </div>
+            <h3>Profile &amp; Phím tắt toàn cục</h3>
+            <p>Tùy biến phím tắt F6/F8/F9/F10, thu gọn thành thanh Mini-bar nổi trên màn hình hoặc chạy ẩn dưới System Tray.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Nhẹ, sạch &amp; Portable</h3>
+            <p>Đóng gói 1 file duy nhất, không cài service chạy ngầm, không quảng cáo, tối ưu hiệu năng cho máy cấu hình thấp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Bảng giá minh bạch</div>
+          <h2>Bản Free đã đủ dùng — Nâng VIP chỉ từ 29K</h2>
+          <p class="section-desc">Mua nhiều tháng giảm sâu đến 23%. Hỗ trợ kích hoạt nhanh qua Zalo/Telegram.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-title">FREE</div>
+            <div class="price-val">0đ <small>/ mãi mãi</small></div>
+            <div class="price-sub">Đủ dùng cho nhu cầu cơ bản hàng ngày</div>
+            <ul class="feat-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Auto Mouse &amp; Keyboard không giới hạn lượt</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Background Mode chạy nền (1 cửa sổ)</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Tốc độ tối đa ≥ 50ms</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Script Macro tối đa 30 bước &amp; lặp 5 lần</li>
+            </ul>
+            <a href="https://github.com/Nasuts/ghostclickstudio/releases/latest/download/GhostClickStudio_Win64.zip" download class="btn btn-secondary">Tải bản Free ngay</a>
+          </div>
+
+          <div class="price-card featured">
+            <div class="price-title" style="color: var(--emerald-glow);">VIP PRO</div>
+            <div class="price-val">29.000đ <small>/ tháng</small></div>
+            <div class="price-sub">Mở khóa toàn bộ sức mạnh treo máy</div>
+            <div class="tiers">
+              <div class="tier"><b>1 Tháng — 29K</b><span>Giá chuẩn</span></div>
+              <div class="tier"><b>3 Tháng — 79K</b><span>Tiết kiệm 10%</span></div>
+              <div class="tier"><b>6 Tháng — 149K</b><span>Tiết kiệm 15%</span></div>
+              <div class="tier"><b>12 Tháng — 269K</b><span>Tiết kiệm 23%</span></div>
+            </div>
+            <ul class="feat-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Chạy <strong>Đa cửa sổ song song</strong> nhiều acc</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Macro không giới hạn bước &amp; <strong>Lặp vô hạn (0=∞)</strong></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Siêu tốc độ tới <strong>10ms</strong> + Random Jitter</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Lưu &amp; Tải Profile cấu hình JSON</li>
+            </ul>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-zalo" style="flex:1;" onclick="openZaloModal()">Zalo</button>
+              <a href="https://t.me/NASUTSS" target="_blank" rel="noopener" class="btn btn-tele" style="flex:1;">Telegram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Bắt đầu trong 30 giây</div>
+          <h2>Hướng dẫn tải &amp; kích hoạt</h2>
+        </div>
+        <div class="steps">
+          <div class="card">
+            <div class="step-num">BƯỚC 01</div>
+            <h3>Tải &amp; Giải nén</h3>
+            <p>Tải file <code>GhostClickStudio_Win64.zip</code>, giải nén ra thư mục bất kỳ và chạy file <code>GhostClickStudio.exe</code>.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">BƯỚC 02</div>
+            <h3>Chọn cửa sổ mục tiêu</h3>
+            <p>Chọn cửa sổ game/ứng dụng cần chạy nền, bật Auto Mouse/Keyboard hoặc ghi Macro bằng <code>F10</code>, bấm <code>F6</code> để chạy.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">BƯỚC 03</div>
+            <h3>Nâng cấp VIP (tùy chọn)</h3>
+            <p>Mở tab <strong>Nâng cấp VIP</strong> trong app, quét mã VietQR TPBank và bấm nút Zalo/Telegram để gửi HWID nhận key ngay.</p>
+          </div>
+        </div>
+        <div class="notice">
+          <strong>Lưu ý Windows SmartScreen:</strong> Vì đây là phần mềm độc lập mới phát hành, Windows có thể hiện bảng xanh <em>"Windows protected your PC"</em>. Bạn chỉ cần bấm <strong>More info → Run anyway</strong> để chạy bình thường.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 GhostClick Studio — Developed by Duong Trung Minh.</div>
+      <div style="display:flex; gap:14px; align-items:center;">
+        <a href="#" onclick="openZaloModal(); return false;" style="color:var(--text-2); text-decoration:none;">Zalo</a>
+        <span>·</span>
+        <a href="https://t.me/NASUTSS" target="_blank" rel="noopener" style="color:var(--text-2); text-decoration:none;">Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Zalo QR Popup -->
+  <div id="zaloModal" class="modal-backdrop" onclick="if(event.target===this) closeZaloModal()">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeZaloModal()" aria-label="Đóng">×</button>
+      <h3 style="font-size:16px;">Quét QR Zalo</h3>
+      <img src="./qr-zalo.jpg" alt="QR Zalo Admin" />
+      <p style="font-size:13px; color:var(--text-2);">Mở ứng dụng Zalo và quét mã để nhắn trực tiếp cho Admin.</p>
+    </div>
+  </div>
+
+  <script>
+    function openZaloModal() { document.getElementById('zaloModal').classList.add('open'); }
+    function closeZaloModal() { document.getElementById('zaloModal').classList.remove('open'); }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeZaloModal(); });
+  </script>
+</body>
+</html>
