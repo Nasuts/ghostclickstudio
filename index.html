@@ -206,6 +206,52 @@
       border-radius: 12px; border: 1px solid var(--border); margin: 14px 0 10px;
     }
 
+    /* Update Notice */
+    .update-wrap { padding: 8px 0 28px; }
+    .update-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(6, 182, 212, 0.05));
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 16px;
+      padding: 22px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .update-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .update-title { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; }
+    .update-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--emerald); color: #041a12;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .update-date {
+      font-size: 12.5px; color: var(--muted); font-family: 'JetBrains Mono', monospace;
+    }
+    .update-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .update-item {
+      background: rgba(19, 19, 24, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .update-item strong {
+      display: block; font-size: 13.5px; color: var(--text); margin-bottom: 4px;
+    }
+    .update-item span {
+      display: block; font-size: 12.5px; color: var(--text-2); line-height: 1.5;
+    }
+    .update-note {
+      margin-top: 12px; font-size: 12.5px; color: var(--emerald-glow);
+    }
+    @media (max-width: 820px) {
+      .update-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 640px) {
       .nav-links a:not(.btn) { display: none; }
       .hero { padding: 56px 0 40px; }
@@ -224,6 +270,7 @@
         <span class="brand-name">GhostClick<span class="brand-tag">STUDIO</span></span>
       </a>
       <nav class="nav-links">
+        <a href="#updates">Cập nhật</a>
         <a href="#features">Tính năng</a>
         <a href="#pricing">Bảng giá</a>
         <a href="#guide">Hướng dẫn</a>
@@ -235,7 +282,7 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="pill"><span class="dot"></span> GhostClick Studio v1.1.0 · Windows 10/11 (64-bit) — Portable</div>
+        <div class="pill"><span class="dot"></span> GhostClick Studio v1.3.0 · Windows 10/11 (64-bit) — Portable</div>
         <h1>AutoClick &amp; Macro <span>Chạy Nền</span> Không Chiếm Chuột</h1>
         <p class="hero-sub">
           Treo auto game, click tọa độ, nhấn phím và chạy kịch bản Macro ngầm qua PostMessage — bạn vẫn lướt web, xem phim hay làm việc bình thường.
@@ -243,12 +290,41 @@
         <div class="hero-cta">
           <a href="https://github.com/Nasuts/ghostclickstudio/releases/latest/download/GhostClickStudio_Win64.zip" download class="btn btn-primary">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Tải GhostClick Studio v1.1.0 (.ZIP)
+            Tải GhostClick Studio v1.3.0 (.ZIP)
           </a>
           <button type="button" class="btn btn-zalo" onclick="openZaloModal()">Zalo</button>
           <a href="https://t.me/NASUTSS" target="_blank" rel="noopener" class="btn btn-tele">Telegram</a>
         </div>
         <div class="hero-meta">Free dùng không giới hạn lượt click · Giải nén &amp; chạy ngay · Không cần cài .NET Runtime</div>
+      </div>
+    </section>
+
+    <section id="updates" class="update-wrap">
+      <div class="container">
+        <div class="update-card">
+          <div class="update-head">
+            <div class="update-title">
+              <span class="update-badge">Mới · v1.3.0</span>
+              <span>Thông báo cập nhật GhostClick Studio</span>
+            </div>
+            <div class="update-date">22/12/2026</div>
+          </div>
+          <div class="update-grid">
+            <div class="update-item">
+              <strong>Đợi màu nền chuẩn hơn</strong>
+              <span>Ưu tiên chụp cửa sổ đích bằng <code>PrintWindow</code> — vẫn nhận đúng màu khi bị cửa sổ khác che khuất.</span>
+            </div>
+            <div class="update-item">
+              <strong>Ghi macro gọn &amp; mượt hơn</strong>
+              <span>Tự gom <code>Down + Up</code> thành 1 bước <code>Click</code> / <code>KeyPress</code> và lọc bước chờ rác dưới 25ms.</span>
+            </div>
+            <div class="update-item">
+              <strong>Key VIP ổn định hơn</strong>
+              <span>HWID mới không bị đổi khi đổi tên máy hoặc user Windows; tương thích ngược 100% với key khách cũ.</span>
+            </div>
+          </div>
+          <div class="update-note">Khách đang dùng bản cũ chỉ cần tải lại file ZIP mới và chép đè là dùng tiếp bình thường — không cần kích hoạt lại key.</div>
+        </div>
       </div>
     </section>
 
